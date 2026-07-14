@@ -596,7 +596,10 @@ class DovetailBuilder:
         """
         suffix = 'Pad' if kind == 'male' else 'Pocket'
         sketch = self.body.newObject('Sketcher::SketchObject', 'Sketch')
-        sketch.Label = f'{self.dovetailName}{suffix}'
+        # Met la première lettre de dovetailName en majuscule
+        # Note: on ne peut pas utiliser ici capitalize() car on veut conserver les majuscules des autres lettres (ex. "dovetailOne" -> "DovetailOne", pas "Dovetailone").
+        capitalizedName = self.dovetailName[0].upper() + self.dovetailName[1:]
+        sketch.Label = f'sk{capitalizedName}{suffix}'
         sketch.AttachmentSupport = [self.supportPlane]
         sketch.MapMode = 'FlatFace'
         sketch.AttachmentOffset = App.Placement(
